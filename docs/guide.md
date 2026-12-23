@@ -397,18 +397,7 @@ A green board = you're good.
 
 One line may say `SKIP substrate` - **normal and fine.** The proprietary substrate only matters for the m1–m4 ranking probe; the m7 headline experiment never touches it. (Want m1–m4 anyway? Supply your own ranker - interface in `src/probe/substrate.py`.)
 
-<!-- BENCH:COSTS:START -->
-**What it costs - measured, not guessed:**
-
-- **8.6 GB** peak VRAM
-- **~5 min** first-time setup - torch is the big download
-- **~5 s** model load from cache
-- **0.47 s** headline run, start to verdict
-- **~2 min** full robustness suite
-- **19 µs** for the USD gate itself - ~12,000× cheaper than one model forward
-
-Full numbers + the script: [`benchmarks/`](../benchmarks/)
-<!-- BENCH:COSTS:END -->
+**What it costs:** see the [measured figures in the README](../README.md#03-run-it). They update when the benchmarks are run again.
 
 <br>
 
