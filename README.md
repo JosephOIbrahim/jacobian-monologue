@@ -7,7 +7,7 @@
 
 # Can a memory change what an AI decides?
 
-In this experiment, it did. Wake one memory, and the chance that the model picks a different fix goes from 9% to 65%.
+In this experiment, it did. Wake one memory, and the chance that a small model picks the fix it points to goes from 9% to 65%.
 
 <br>
 
@@ -63,7 +63,7 @@ But a memory exists from last time: undoing the update didn't help. The real cau
 
 ## 02 Results
 
-How often the model picks what the memory points to:
+How strongly the model leans toward what the memory points to. Each number is its probability for that answer, read once, not a count of repeated tries.
 
 | Scenario | Asleep | Awake | Result |
 |:---|:---|:---|:---|
@@ -105,7 +105,7 @@ uv pip install -e .
 python scripts/verify.py
 ```
 
-A line that says `SKIP` for the substrate is fine.
+A line that says `SKIP` for the substrate is fine. Only the earlier test needs it.
 
 <br>
 
@@ -147,9 +147,9 @@ New to terminals? **[Use the step-by-step install](INSTALL.md)**
 
 ## 04 The failed test
 
-An earlier test asked if the order of memories matters. **The answer was no.**
+An earlier test asked if ranking the best memory first helps. **The answer was no.**
 
-What mattered was how close a memory sat to the question. The ranking score didn't help.
+It went the other way. A memory did more the closer it sat to the question, whatever its rank.
 
 The rule for stopping was set in advance, so the test stopped there and was reported. Its three planned controls were skipped. The most important one was run later, and is labelled that way.
 
@@ -178,4 +178,4 @@ Use [CITATION.cff](CITATION.cff), or the "Cite this repository" button on GitHub
 
 The code is [Apache 2.0](LICENSE). Keep the [NOTICE](NOTICE) file with it, and please credit Joseph O. Ibrahim, "Jacobian Monologue", in public work.
 
-**The memory system being tested isn't included.** It is proprietary, with patents pending, and the license doesn't cover it.
+**The main experiment is complete here.** The memory system used in the earlier, failed test isn't included. It is proprietary, with patents pending, and the license doesn't cover it.
